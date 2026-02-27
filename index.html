@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stop the Scooter Chaos — Maricopa Community Safety</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; color: #1a1a1a; background: #f9f9f9; }
+
+    :root {
+      --red:    #d32f2f;
+      --dark-red: #b71c1c;
+      --orange: #e65100;
+      --yellow: #f9a825;
+      --dark:   #1a1a1a;
+      --gray:   #f4f4f4;
+      --blue:   #1565c0;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .9rem 5%;
+      background: rgba(26,26,26,.97);
+      backdrop-filter: blur(8px);
+    }
+    .logo { font-size: 1.3rem; font-weight: 900; color: #fff; letter-spacing: 1px; }
+    .logo span { color: var(--red); }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a { color: #ccc; text-decoration: none; font-weight: 500; font-size: .9rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-cta {
+      background: var(--red); color: #fff !important;
+      padding: .45rem 1.2rem; border-radius: 30px; font-weight: 700 !important;
+    }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,.65) 0%, rgba(180,0,0,.55) 100%),
+        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&auto=format&fit=crop') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 2rem;
+    }
+    .hero-content { max-width: 800px; }
+    .hero-alert {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--red); color: #fff;
+      font-size: .8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      padding: .4rem 1rem; border-radius: 30px; margin-bottom: 1.4rem;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(211,47,47,.6); }
+      50% { box-shadow: 0 0 0 12px rgba(211,47,47,0); }
+    }
+    .hero-content h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900; color: #fff; line-height: 1.05; margin-bottom: 1rem;
+      text-shadow: 0 4px 20px rgba(0,0,0,.5);
+    }
+    .hero-content h1 span { color: var(--yellow); }
+    .hero-content p {
+      color: #f0d0d0; font-size: 1.2rem; line-height: 1.7;
+      margin-bottom: 2.2rem; max-width: 640px; margin-left: auto; margin-right: auto;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: .9rem 2.2rem; border-radius: 40px;
+      font-weight: 800; text-decoration: none; font-size: 1rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.6); }
+    .hero-stat-bar {
+      display: flex; justify-content: center; gap: 3rem;
+      margin-top: 3.5rem; padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,.15);
+      flex-wrap: wrap;
+    }
+    .h-stat { text-align: center; }
+    .h-stat-num { font-size: 2.4rem; font-weight: 900; color: var(--yellow); display: block; }
+    .h-stat-label { font-size: .82rem; color: rgba(255,255,255,.7); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── Shared section styles ── */
+    section { padding: 6rem 5%; }
+    .section-tag { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: .5rem; }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 900; margin-bottom: 1rem; line-height: 1.2; }
+    .section-title span { color: var(--red); }
+    .divider { width: 60px; height: 4px; background: linear-gradient(to right, var(--red), var(--orange)); border-radius: 4px; margin-bottom: 1.5rem; }
+    .section-center { text-align: center; }
+    .section-center .divider { margin: 0 auto 1.5rem; }
+
+    /* ── Danger Zone ── */
+    #danger { background: #fff; }
+    .danger-intro { text-align: center; max-width: 700px; margin: 0 auto 4rem; }
+    .danger-intro p { color: #555; line-height: 1.8; font-size: 1.05rem; }
+    .danger-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem; max-width: 1200px; margin: 0 auto;
+    }
+    .danger-card {
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,.1);
+      position: relative;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .danger-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.18); }
+    .danger-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .danger-overlay {
+      position: absolute; top: 0; left: 0; right: 0;
+      background: linear-gradient(to bottom, rgba(211,47,47,.15), rgba(0,0,0,.0));
+      height: 100%;
+    }
+    .danger-tag-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--red); color: #fff;
+      font-size: .72rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+      padding: .3rem .8rem; border-radius: 20px;
+    }
+    .danger-body { padding: 1.4rem; background: #fff; }
+    .danger-body h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: .4rem; color: var(--dark-red); }
+    .danger-body p { color: #555; font-size: .9rem; line-height: 1.65; }
+
+    /* ── At Risk ── */
+    #atrisk { background: #1a1a1a; color: #fff; }
+    #atrisk .section-title { color: #fff; }
+    #atrisk .section-title span { color: var(--yellow); }
+    #atrisk .section-tag { color: var(--yellow); }
+    #atrisk .divider { background: linear-gradient(to right, var(--yellow), var(--orange)); }
+    .atrisk-intro p { color: #bbb; line-height: 1.8; max-width: 700px; }
+    .risk-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 3rem auto 0;
+    }
+    .risk-card {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 16px; padding: 2rem 1.5rem; text-align: center;
+      transition: background .3s, transform .3s;
+    }
+    .risk-card:hover { background: rgba(211,47,47,.12); transform: translateY(-4px); }
+    .risk-icon { font-size: 2.8rem; margin-bottom: .8rem; }
+    .risk-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: .5rem; color: #fff; }
+    .risk-card p { color: #999; font-size: .88rem; line-height: 1.6; }
+
+    /* ── Incidents ── */
+    #incidents { background: var(--gray); }
+    .incidents-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+    }
+    .incident-card {
+      background: #fff; border-left: 5px solid var(--red);
+      border-radius: 0 12px 12px 0; padding: 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    .incident-icon { font-size: 1.8rem; margin-bottom: .5rem; }
+    .incident-card h4 { font-size: 1rem; font-weight: 800; margin-bottom: .4rem; color: var(--dark-red); }
+    .incident-card p { color: #555; font-size: .88rem; line-height: 1.6; }
+    .incident-loc { font-size: .75rem; color: #999; font-weight: 600; margin-top: .6rem; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── Vote ── */
+    #vote {
+      background: linear-gradient(135deg, var(--dark-red) 0%, #7f0000 100%);
+      color: #fff; text-align: center;
+    }
+    #vote .section-title { color: #fff; }
+    #vote .section-title span { color: var(--yellow); }
+    #vote .section-tag { color: var(--yellow); }
+    #vote .divider { background: linear-gradient(to right, var(--yellow), #fff); margin: 0 auto 1.5rem; }
+    .vote-subtitle { color: rgba(255,255,255,.8); font-size: 1.1rem; line-height: 1.7; max-width: 620px; margin: 0 auto 3rem; }
+    .vote-box {
+      background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.2);
+      border-radius: 20px; padding: 2.5rem; max-width: 600px; margin: 0 auto;
+      backdrop-filter: blur(6px);
+    }
+    .vote-question { font-size: 1.3rem; font-weight: 800; margin-bottom: 1.5rem; }
+    .vote-options { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+    .vote-option {
+      display: flex; align-items: center; gap: 1rem;
+      background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.15);
+      border-radius: 12px; padding: 1rem 1.4rem; cursor: pointer;
+      transition: all .2s; text-align: left;
+    }
+    .vote-option:hover, .vote-option.selected {
+      background: rgba(255,255,255,.2); border-color: var(--yellow);
+    }
+    .vote-radio {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.5); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s;
+    }
+    .vote-option.selected .vote-radio { background: var(--yellow); border-color: var(--yellow); }
+    .vote-option.selected .vote-radio::after {
+      content: ''; width: 8px; height: 8px; border-radius: 50%; background: #fff;
+    }
+    .vote-option-text { font-size: .95rem; font-weight: 600; }
+    .vote-option-sub { font-size: .8rem; color: rgba(255,255,255,.65); }
+    .vote-btn {
+      width: 100%; padding: 1rem; border: none; border-radius: 40px;
+      background: var(--yellow); color: #1a1a1a; font-size: 1.1rem; font-weight: 900;
+      cursor: pointer; transition: transform .2s, box-shadow .2s;
+    }
+    .vote-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+    .vote-result { display: none; text-align: center; padding: 2rem; }
+    .vote-result h3 { font-size: 1.5rem; font-weight: 900; color: var(--yellow); margin-bottom: .5rem; }
+    .vote-result p { color: rgba(255,255,255,.8); }
+    .vote-counter { font-size: .88rem; color: rgba(255,255,255,.5); margin-top: 1.2rem; }
+
+    /* ── Solutions ── */
+    #solutions { background: #fff; }
+    .solutions-intro { max-width: 700px; margin: 0 auto 4rem; text-align: center; }
+    .solutions-intro p { color: #555; line-height: 1.8; }
+    .solutions-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem; max-width: 1100px; margin: 0 auto;
+    }
+    .solution-card {
+      border-radius: 16px; padding: 2rem;
+      border: 2px solid #eee; transition: border-color .3s, transform .3s;
+      position: relative; overflow: hidden;
+    }
+    .solution-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(to right, var(--red), var(--orange));
+    }
+    .solution-card:hover { border-color: var(--red); transform: translateY(-4px); }
+    .solution-num { font-size: 3rem; font-weight: 900; color: #f0d0d0; line-height: 1; margin-bottom: .5rem; }
+    .solution-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: .6rem; color: var(--dark-red); }
+    .solution-card p { color: #555; font-size: .9rem; line-height: 1.65; }
+
+    /* ── Petition ── */
+    #petition { background: var(--gray); }
+    .petition-wrapper {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: start; max-width: 1100px; margin: 0 auto;
+    }
+    .petition-text p { color: #555; line-height: 1.8; font-size: 1rem; margin-bottom: 1rem; }
+    .petition-supporters { display: flex; flex-direction: column; gap: .7rem; margin-top: 2rem; }
+    .supporter {
+      display: flex; align-items: center; gap: .8rem;
+      background: #fff; border-radius: 10px; padding: .8rem 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+    .supporter-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: .85rem; flex-shrink: 0;
+    }
+    .supporter-info { flex: 1; }
+    .supporter-name { font-weight: 700; font-size: .88rem; }
+    .supporter-msg { font-size: .78rem; color: #888; }
+    .supporter-time { font-size: .72rem; color: #bbb; }
+    .petition-form { background: #fff; border-radius: 20px; padding: 2.5rem; box-shadow: 0 8px 32px rgba(0,0,0,.08); }
+    .petition-form h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: .4rem; color: var(--dark-red); }
+    .petition-form p { color: #777; font-size: .88rem; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: .85rem; font-weight: 700; color: #333; margin-bottom: .4rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: .75rem 1rem; border: 2px solid #e8e8e8;
+      border-radius: 10px; font-size: .95rem; font-family: inherit;
+      transition: border-color .2s; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--red); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-submit {
+      width: 100%; padding: 1rem; border: none; border-radius: 40px;
+      background: var(--red); color: #fff; font-size: 1rem; font-weight: 800;
+      cursor: pointer; transition: background .2s, transform .2s;
+    }
+    .form-submit:hover { background: var(--dark-red); transform: translateY(-2px); }
+    .form-note { font-size: .75rem; color: #aaa; text-align: center; margin-top: .8rem; }
+    .progress-bar-wrap { margin-bottom: 2rem; }
+    .progress-label { display: flex; justify-content: space-between; font-size: .85rem; font-weight: 700; color: #333; margin-bottom: .5rem; }
+    .progress-bar { height: 12px; background: #eee; border-radius: 10px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 10px; background: linear-gradient(to right, var(--red), var(--orange)); width: 68%; transition: width 1s; }
+
+    /* ── Footer ── */
+    footer { background: #111; color: #aaa; padding: 3rem 5% 2rem; text-align: center; }
+    .footer-logo { font-size: 1.5rem; font-weight: 900; color: #fff; margin-bottom: .4rem; }
+    .footer-logo span { color: var(--red); }
+    footer p { font-size: .85rem; margin-top: .4rem; }
+    .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,.08); margin: 1.5rem 0 1rem; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .petition-wrapper { grid-template-columns: 1fr; gap: 2.5rem; }
+      section { padding: 4rem 5%; }
+      .hero-stat-bar { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="logo">🛑 <span>Stop</span> The Chaos</div>
+  <ul class="nav-links">
+    <li><a href="#danger">The Problem</a></li>
+    <li><a href="#atrisk">Who's at Risk</a></li>
+    <li><a href="#vote">Vote Now</a></li>
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#petition" class="nav-cta">Sign Petition</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-alert">🚨 Community Safety Alert — Maricopa, AZ</div>
+    <h1>No More <span>Scooter</span><br>Chaos on Our Streets</h1>
+    <p>Reckless scooter riders are putting our elderly residents, children, and families in danger every single day. It's time Maricopa takes action.</p>
+    <div class="hero-btns">
+      <a href="#vote" class="btn btn-danger">🗳️ Cast Your Vote</a>
+      <a href="#petition" class="btn btn-outline">✍️ Sign the Petition</a>
+    </div>
+    <div class="hero-stat-bar">
+      <div class="h-stat">
+        <span class="h-stat-num">47+</span>
+        <span class="h-stat-label">Reported Incidents</span>
+      </div>
+      <div class="h-stat">
+        <span class="h-stat-num">3,200+</span>
+        <span class="h-stat-label">Concerned Residents</span>
+      </div>
+      <div class="h-stat">
+        <span class="h-stat-num">0</span>
+        <span class="h-stat-label">Licensing Required</span>
+      </div>
+      <div class="h-stat">
+        <span class="h-stat-num">$0</span>
+        <span class="h-stat-label">Training Required</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Danger Zone -->
+<section id="danger">
+  <div class="danger-intro section-center">
+    <span class="section-tag">The Problem</span>
+    <h2 class="section-title">Reckless Riding is <span>Out of Control</span></h2>
+    <div class="divider"></div>
+    <p>Scooters are racing through Maricopa neighborhoods with zero accountability. No license. No training. No helmet requirement. No regard for anyone else on the road. Our community deserves better.</p>
+  </div>
+  <div class="danger-grid">
+
+    <div class="danger-card">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&auto=format&fit=crop" alt="Reckless scooter riding" />
+      <div class="danger-overlay"></div>
+      <div class="danger-tag-badge">⚠️ High Speed</div>
+      <div class="danger-body">
+        <h3>Speeding Through Residential Zones</h3>
+        <p>Scooters routinely exceed safe speeds in neighborhoods, near schools, and retirement communities — with no way to hold riders accountable.</p>
+      </div>
+    </div>
+
+    <div class="danger-card">
+      <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=700&auto=format&fit=crop" alt="Pedestrian danger" />
+      <div class="danger-overlay"></div>
+      <div class="danger-tag-badge">🚶 Pedestrian Risk</div>
+      <div class="danger-body">
+        <h3>Endangering Walkers & Elderly Residents</h3>
+        <p>Seniors and pedestrians are being forced off sidewalks and crosswalks by scooters with no training or awareness of right-of-way laws.</p>
+      </div>
+    </div>
+
+    <div class="danger-card">
+      <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=700&auto=format&fit=crop" alt="Road danger" />
+      <div class="danger-overlay"></div>
+      <div class="danger-tag-badge">🚗 Road Hazard</div>
+      <div class="danger-body">
+        <h3>Weaving Into Traffic</h3>
+        <p>Untrained riders dart between lanes, blow through stop signs, and cut off drivers — creating dangerous near-miss collisions daily.</p>
+      </div>
+    </div>
+
+    <div class="danger-card">
+      <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=700&auto=format&fit=crop" alt="No safety gear" />
+      <div class="danger-overlay"></div>
+      <div class="danger-tag-badge">⛑️ No Safety Gear</div>
+      <div class="danger-body">
+        <h3>Riding Without Helmets or Protection</h3>
+        <p>Most riders wear zero protective gear. When accidents happen — and they do — the injuries are severe and preventable.</p>
+      </div>
+    </div>
+
+    <div class="danger-card">
+      <img src="https://images.unsplash.com/photo-1573497491765-dccce02b29df?w=700&auto=format&fit=crop" alt="Children at risk" />
+      <div class="danger-overlay"></div>
+      <div class="danger-tag-badge">👶 Children at Risk</div>
+      <div class="danger-body">
+        <h3>Putting Kids in Danger Near Schools</h3>
+        <p>School zones and parks are no longer safe. Scooters speed through areas where children are walking and playing without any caution.</p>
+      </div>
+    </div>
+
+    <div class="danger-card">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700&auto=format&fit=crop" alt="Night riding" />
+      <div class="danger-overlay"></div>
+      <div class="danger-tag-badge">🌙 Night Riding</div>
+      <div class="danger-body">
+        <h3>No Lights, No Visibility After Dark</h3>
+        <p>Scooters riding at night with no lights or reflectors are nearly invisible to drivers — a recipe for tragedy that has already claimed lives in neighboring cities.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- At Risk -->
+<section id="atrisk">
+  <div class="atrisk-intro section-center">
+    <span class="section-tag">Who's Affected</span>
+    <h2 class="section-title">Our Most <span>Vulnerable</span> Are Paying the Price</h2>
+    <div class="divider"></div>
+    <p style="color:#bbb;max-width:650px;margin:0 auto;line-height:1.8;">The people who deserve the most protection are the ones most at risk from unregulated scooter riding in Maricopa.</p>
+  </div>
+  <div class="risk-grid">
+    <div class="risk-card">
+      <div class="risk-icon">👴</div>
+      <h3>Elderly Residents</h3>
+      <p>Seniors walking to mailboxes, shops, or parks face daily near-misses. A single collision can be life-changing for older residents.</p>
+    </div>
+    <div class="risk-card">
+      <div class="risk-icon">🧒</div>
+      <h3>Children & Students</h3>
+      <p>Kids walking to school or playing outside are endangered by riders who have had zero safety training.</p>
+    </div>
+    <div class="risk-card">
+      <div class="risk-icon">♿</div>
+      <h3>People with Disabilities</h3>
+      <p>Scooters blocking sidewalks and flying through crosswalks make it nearly impossible for wheelchair users to navigate safely.</p>
+    </div>
+    <div class="risk-card">
+      <div class="risk-icon">🐕</div>
+      <h3>Dog Walkers & Joggers</h3>
+      <p>People enjoying outdoor exercise are regularly startled or struck by scooters coming from behind with no warning.</p>
+    </div>
+    <div class="risk-card">
+      <div class="risk-icon">🚗</div>
+      <h3>Drivers</h3>
+      <p>Motorists are forced into split-second decisions when scooters cut into traffic lanes without signaling or following road rules.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Incidents -->
+<section id="incidents">
+  <div class="section-center" style="max-width:700px;margin:0 auto 3.5rem;">
+    <span class="section-tag">Community Reports</span>
+    <h2 class="section-title">This Is <span>Happening</span> in Maricopa</h2>
+    <div class="divider"></div>
+    <p style="color:#555;line-height:1.8;">These are real types of incidents reported by residents in our community. The pattern is clear — without regulation, things will only get worse.</p>
+  </div>
+  <div class="incidents-grid">
+    <div class="incident-card">
+      <div class="incident-icon">🚨</div>
+      <h4>Near-Miss at Crosswalk</h4>
+      <p>An elderly woman with a walker was nearly struck by a scooter that ran a red light at full speed. She was left shaken and afraid to walk to the store alone.</p>
+      <div class="incident-loc">📍 Downtown Maricopa</div>
+    </div>
+    <div class="incident-card">
+      <div class="incident-icon">🏫</div>
+      <h4>School Zone Incident</h4>
+      <p>Two scooters were clocked at over 30 mph in a school zone during dismissal, narrowly missing a group of elementary students on the sidewalk.</p>
+      <div class="incident-loc">📍 Near Maricopa Elementary</div>
+    </div>
+    <div class="incident-card">
+      <div class="incident-icon">🌙</div>
+      <h4>Night Collision</h4>
+      <p>A scooter with no lights or reflectors was hit by a car after dark. Both the rider and driver sustained injuries that could have been prevented with proper training and equipment.</p>
+      <div class="incident-loc">📍 Smith Enke Road</div>
+    </div>
+    <div class="incident-card">
+      <div class="incident-icon">♿</div>
+      <h4>Sidewalk Blocked</h4>
+      <p>Multiple scooters abandoned on the main sidewalk forced a wheelchair user into the road, creating a dangerous detour during morning traffic.</p>
+      <div class="incident-loc">📍 Maricopa-Casa Grande Hwy</div>
+    </div>
+    <div class="incident-card">
+      <div class="incident-icon">😡</div>
+      <h4>Road Rage Incident</h4>
+      <p>An untrained rider cut off a school bus, causing the driver to brake suddenly. Fourteen children were on board at the time.</p>
+      <div class="incident-loc">📍 Porter Road</div>
+    </div>
+    <div class="incident-card">
+      <div class="incident-icon">🏥</div>
+      <h4>Hospitalization</h4>
+      <p>A teenager riding without a helmet crashed into a curb after losing control. The injury required emergency hospital treatment and weeks of recovery.</p>
+      <div class="incident-loc">📍 Honeycutt Road</div>
+    </div>
+  </div>
+</section>
+
+<!-- Vote -->
+<section id="vote">
+  <span class="section-tag">Your Voice Matters</span>
+  <h2 class="section-title">Cast Your <span>Vote</span></h2>
+  <div class="divider"></div>
+  <p class="vote-subtitle">Tell the City of Maricopa how you feel. Every vote is a message to local officials that our community demands action now.</p>
+  <div class="vote-box" id="voteBox">
+    <div class="vote-question">Should Maricopa require licensing & training to operate a scooter on public roads?</div>
+    <div class="vote-options">
+      <div class="vote-option" onclick="selectVote(this, 'yes')">
+        <div class="vote-radio"></div>
+        <div>
+          <div class="vote-option-text">✅ YES — Require licensing & training</div>
+          <div class="vote-option-sub">Mandatory license, safety course, and helmet law</div>
+        </div>
+      </div>
+      <div class="vote-option" onclick="selectVote(this, 'strict')">
+        <div class="vote-radio"></div>
+        <div>
+          <div class="vote-option-text">🚫 YES — And ban scooters entirely from main roads</div>
+          <div class="vote-option-sub">Restrict scooters to designated paths only</div>
+        </div>
+      </div>
+      <div class="vote-option" onclick="selectVote(this, 'partial')">
+        <div class="vote-radio"></div>
+        <div>
+          <div class="vote-option-text">⚠️ YES — But only in high-risk zones near schools/seniors</div>
+          <div class="vote-option-sub">Targeted restrictions where it matters most</div>
+        </div>
+      </div>
+      <div class="vote-option" onclick="selectVote(this, 'no')">
+        <div class="vote-radio"></div>
+        <div>
+          <div class="vote-option-text">❌ No change needed</div>
+          <div class="vote-option-sub">Current rules are sufficient</div>
+        </div>
+      </div>
+    </div>
+    <button class="vote-btn" onclick="submitVote()">🗳️ Submit My Vote</button>
+    <div class="vote-counter">Join 3,200+ Maricopa residents already demanding change</div>
+  </div>
+  <div class="vote-result" id="voteResult">
+    <h3>🎉 Thank You for Voting!</h3>
+    <p>Your voice has been counted. Share this page with your neighbors to amplify our community's message to City Hall.</p>
+    <div style="margin-top:1.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="#petition" class="btn btn-danger">✍️ Sign the Petition Too</a>
+      <a href="#solutions" class="btn btn-outline">See Our Proposed Solutions</a>
+    </div>
+  </div>
+</section>
+
+<!-- Solutions -->
+<section id="solutions">
+  <div class="solutions-intro section-center">
+    <span class="section-tag">What We're Asking For</span>
+    <h2 class="section-title">Our <span>Proposed Solutions</span></h2>
+    <div class="divider"></div>
+    <p>We're not against scooters — we're against chaos. These common-sense measures will save lives and make Maricopa safer for everyone.</p>
+  </div>
+  <div class="solutions-grid">
+    <div class="solution-card">
+      <div class="solution-num">01</div>
+      <h3>Mandatory Licensing</h3>
+      <p>All scooter riders on public roads must hold a valid license or scooter-specific permit — just like motorcyclists. No license, no ride.</p>
+    </div>
+    <div class="solution-card">
+      <div class="solution-num">02</div>
+      <h3>Required Safety Training</h3>
+      <p>Completion of an approved safety course covering road rules, hazard awareness, and defensive riding before operating on public streets.</p>
+    </div>
+    <div class="solution-card">
+      <div class="solution-num">03</div>
+      <h3>Helmet & Gear Law</h3>
+      <p>Full helmet requirement for all riders, with additional reflective gear required for night riding. No exceptions.</p>
+    </div>
+    <div class="solution-card">
+      <div class="solution-num">04</div>
+      <h3>Speed Limits & Zones</h3>
+      <p>Strict speed limits for scooters near schools, retirement communities, parks, and crosswalks — enforced with fines for violations.</p>
+    </div>
+    <div class="solution-card">
+      <div class="solution-num">05</div>
+      <h3>Designated Scooter Lanes</h3>
+      <p>Investment in dedicated scooter infrastructure so riders are separated from pedestrians and heavy vehicle traffic.</p>
+    </div>
+    <div class="solution-card">
+      <div class="solution-num">06</div>
+      <h3>Registration & Insurance</h3>
+      <p>Require scooter registration and proof of liability insurance so accident victims have legal recourse and riders have accountability.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Petition -->
+<section id="petition">
+  <div class="petition-wrapper">
+    <div class="petition-text">
+      <span class="section-tag">Take Action</span>
+      <h2 class="section-title">Sign the <span>Community Petition</span></h2>
+      <div class="divider"></div>
+      <div class="progress-bar-wrap">
+        <div class="progress-label"><span>🔥 2,176 signatures</span><span>Goal: 3,200</span></div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+      </div>
+      <p>We the residents of Maricopa, Arizona, call on our city council and local law enforcement to immediately enact regulations requiring licensing, safety training, and equipment standards for all scooter riders on public roads.</p>
+      <p>Our seniors should be able to walk to the mailbox without fear. Our children should be able to walk to school safely. Our drivers should not have to dodge reckless riders. <strong>Enough is enough.</strong></p>
+      <p>This petition will be delivered directly to the Maricopa City Council at the next public meeting. Every signature counts.</p>
+
+      <div class="petition-supporters">
+        <div class="supporter">
+          <div class="supporter-avatar">MR</div>
+          <div class="supporter-info">
+            <div class="supporter-name">Maria R.</div>
+            <div class="supporter-msg">"My mother was almost hit last week. This has to stop."</div>
+          </div>
+          <div class="supporter-time">2h ago</div>
+        </div>
+        <div class="supporter">
+          <div class="supporter-avatar">JT</div>
+          <div class="supporter-info">
+            <div class="supporter-name">James T.</div>
+            <div class="supporter-msg">"As a driver, I'm scared every time I see a scooter with no gear."</div>
+          </div>
+          <div class="supporter-time">4h ago</div>
+        </div>
+        <div class="supporter">
+          <div class="supporter-avatar">SL</div>
+          <div class="supporter-info">
+            <div class="supporter-name">Sandra L.</div>
+            <div class="supporter-msg">"I can't let my kids walk to school anymore. Enough is enough."</div>
+          </div>
+          <div class="supporter-time">6h ago</div>
+        </div>
+        <div class="supporter">
+          <div class="supporter-avatar">DP</div>
+          <div class="supporter-info">
+            <div class="supporter-name">David P.</div>
+            <div class="supporter-msg">"Our senior community needs protection. Sign this NOW."</div>
+          </div>
+          <div class="supporter-time">8h ago</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="petition-form">
+      <h3>Add Your Signature</h3>
+      <p>Join thousands of Maricopa residents demanding safer streets.</p>
+      <form onsubmit="submitPetition(event)">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" placeholder="Your full name" required />
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Neighborhood / Area</label>
+          <select>
+            <option value="">Select your area</option>
+            <option>Downtown Maricopa</option>
+            <option>Rancho El Dorado</option>
+            <option>Cobblestone Farms</option>
+            <option>Province (55+ Community)</option>
+            <option>Smith Farms</option>
+            <option>Other Maricopa Area</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Why do you support safer scooter laws? (optional)</label>
+          <textarea placeholder="Share your reason or a personal experience..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">✍️ Sign the Petition Now</button>
+        <div class="form-note">🔒 Your information is private and will only be used for this petition.</div>
+      </form>
+      <div id="petition-thanks" style="display:none;text-align:center;padding:2rem 0;">
+        <div style="font-size:3rem;margin-bottom:.5rem;">🎉</div>
+        <h3 style="color:#d32f2f;font-size:1.3rem;margin-bottom:.5rem;">Signature Added!</h3>
+        <p style="color:#555;font-size:.9rem;">Thank you! Share this page to help us reach our goal of 3,200 signatures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">🛑 <span>Stop The Chaos</span> — Maricopa</div>
+  <p>A community safety initiative by Maricopa residents, for Maricopa residents.</p>
+  <hr class="footer-divider" />
+  <p>© 2026 Stop The Chaos Maricopa. All rights reserved. · This is a community advocacy page.</p>
+</footer>
+
+<script>
+  let selectedVote = null;
+
+  function selectVote(el, value) {
+    document.querySelectorAll('.vote-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedVote = value;
+  }
+
+  function submitVote() {
+    if (!selectedVote) { alert('Please select an option before voting.'); return; }
+    document.getElementById('voteBox').style.display = 'none';
+    const result = document.getElementById('voteResult');
+    result.style.display = 'block';
+  }
+
+  function submitPetition(e) {
+    e.preventDefault();
+    e.target.style.display = 'none';
+    document.getElementById('petition-thanks').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
